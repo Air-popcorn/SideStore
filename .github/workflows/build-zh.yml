@@ -1,0 +1,46 @@
+name: SideStore zh-Hans Build
+
+on:
+  push:
+    branches: [zh-hans-build]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Install tools
+        run: brew install ldid xcbeautify
+
+      - name: Setup Xcode
+        uses: maxim-lobanov/setup-xcode@v1.7.0
+        with:
+          xcode-version: "latest"
+
+      - name: Build (unsigned, same as nightly)
+        run: python3 scripts/ci/workflow.py build
+
+      - name: Inject zh-Hans localization
+        run: |
+          mkdir -p Payload/SideStore.app/zh-Hans.lproj
+          cp Localization/zh-Hans.lproj/Localizable.strings Payload/SideStore.app/zh-Hans.lproj/Localizable.strings
+          rm -f SideStore.ipa
+          zip -r -9 SideStore.ipa Payload
+          rm -rf Payload
+
+      - name: Show bundle localizations
+        run: |
+          unzip -l SideStore.ipa | grep -i "lproj" | head -20
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: SideStore-zh-Hans
+          path: SideStore.ipa
