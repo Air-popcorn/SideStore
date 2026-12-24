@@ -1,8 +1,6 @@
 name: SideStore zh-Hans Build
 
 on:
-  push:
-    branches: [zh-hans-build]
   workflow_dispatch:
 
 permissions:
