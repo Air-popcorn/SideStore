@@ -1,4 +1,4 @@
-# SideStore zh-Hans Build — Codemagic (free tier: 500 macOS M2 min/month)
+# SideStore zh-Hans Build — Codemagic (free tier: 250 macOS M2 min/month)
 # 备用路线：GitHub Actions macOS runner 未解锁，改用 Codemagic 免费额度构建。
 workflows:
   sidestore-zh-hans:
@@ -20,6 +20,8 @@ workflows:
           python3 scripts/ci/workflow.py build
       - name: Inject zh-Hans localization
         script: |
+          rm -rf Payload
+          unzip -q SideStore.ipa -d Payload
           mkdir -p Payload/SideStore.app/zh-Hans.lproj
           cp Localization/zh-Hans.lproj/Localizable.strings Payload/SideStore.app/zh-Hans.lproj/Localizable.strings
           rm -f SideStore.ipa
