@@ -21,7 +21,7 @@ workflows:
       - name: Inject zh-Hans localization
         script: |
           rm -rf Payload
-          unzip -q SideStore.ipa -d Payload
+          unzip -q SideStore.ipa
           mkdir -p Payload/SideStore.app/zh-Hans.lproj
           cp Localization/zh-Hans.lproj/Localizable.strings Payload/SideStore.app/zh-Hans.lproj/Localizable.strings
           rm -f SideStore.ipa
